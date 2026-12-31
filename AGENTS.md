@@ -41,6 +41,7 @@ Report missing files and pause only dependent work. Missing context never grants
 | Research, uncertainty or evidence verification | `research.md`, `references.md` as relevant |
 | Relevant prior knowledge or durable findings | `knowledge-base.md` before work and for updates |
 | Code design, implementation, refactoring or compatibility | `design.md` |
+| Only when working with TypeScript or TSX files (`.ts`, `.mts`, `.cts`, `.tsx`) | `typescript.md` |
 | Debt, fixes, workarounds or production readiness | `maintenance.md` |
 | Trust boundaries, authentication, inputs or security controls | `security.md` |
 | Secrets, data handling, privacy or telemetry | `privacy.md` |

@@ -2,7 +2,7 @@
 
 Give AI coding agents reusable engineering standards across languages and toolchains.
 The [root instructions](AGENTS.md) set priorities such as security first and simplicity by
-default. Your project guide supplies local facts. [21 rule modules](agent-rules/) keep
+default. Your project guide supplies local facts. [22 rule modules](agent-rules/) keep
 detailed requirements available without putting every topic into every task's context.
 
 The agent starts with AGENTS.md and REPOSITORY.md, matches the task to rows in the
@@ -11,6 +11,9 @@ routing table and reads every matching module. For a documentation edit, it read
 any other applicable rules. Unrelated modules stay out of context. This depends on the
 agent discovering the instructions, reading local files and following the table.
 Markdown alone cannot enforce permissions or guarantee selective loading.
+
+The [TypeScript standard](agent-rules/typescript.md) applies only when working with
+TypeScript or TSX files. Other tasks skip it, even in a project that uses TypeScript.
 
 ## Manual installation (recommended)
 
@@ -31,7 +34,7 @@ You can use a file manager and text editor, including in an air-gapped environme
 | Source | Required destination | Purpose |
 | --- | --- | --- |
 | [AGENTS.md](AGENTS.md) | `AGENTS.md` | Always-applicable instructions and routing table |
-| [agent-rules/](agent-rules/) | `agent-rules/` | Complete directory with all 21 modules |
+| [agent-rules/](agent-rules/) | `agent-rules/` | Complete directory with all 22 modules |
 | [templates/REPOSITORY.md](templates/REPOSITORY.md) | `REPOSITORY.md` | Your project guide |
 | [LICENSE](LICENSE) | `agent-rules/LICENSE` | MIT copyright and permission notice |
 
@@ -45,7 +48,7 @@ locations and credentials out of version control.
 
 - Open the installed AGENTS.md and follow its REPOSITORY.md link to your project guide.
 - Compare the routing table with the local directory in both directions. Check that all
-  21 modules are present, readable and referenced. For example, the testing row should
+  22 modules are present, readable and referenced. For example, the testing row should
   lead to `agent-rules/testing.md`.
 - Compare the copied files and MIT notice with the reviewed source. Confirm that every
   difference is intentional. Review and save the instructions and notice together.
