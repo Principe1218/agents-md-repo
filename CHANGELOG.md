@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a project loader and setup instructions for pinned Git submodules.
 - Added a conditional TypeScript and TSX standard covering ten SonarQube rules.
 - Recommended manual Markdown installation, verification and updates. Python automation remains optional.
 - Added modular instructions, 21 rule files and a project guide template.

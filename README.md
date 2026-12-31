@@ -15,6 +15,10 @@ Markdown alone cannot enforce permissions or guarantee selective loading.
 The [TypeScript standard](agent-rules/typescript.md) applies only when working with
 TypeScript or TSX files. Other tasks skip it, even in a project that uses TypeScript.
 
+Choose [manual installation](#manual-installation-recommended) for standalone copies,
+[a Git submodule](#git-submodule) to share pinned standards across projects, or
+[optional Python automation](#optional-python-automation) to manage copied files.
+
 ## Manual installation (recommended)
 
 The framework is entirely Markdown. Once you have a local copy, installation and use
@@ -61,6 +65,78 @@ together. Check added, renamed and retired rules against the table before removi
 old files. Review template changes separately and keep your customized REPOSITORY.md.
 Repeat the manual checks and record the new full commit ID.
 
+## Git submodule
+
+Use a submodule to review and version standards separately from project code. Git tracks
+the exact standards commit in the parent project. Once initialized, the instructions work
+offline without Python, symlinks, installer state or access to the upstream repository.
+
+### Set up a project
+
+From a clean project root, choose a reviewed full commit ID that includes the loader.
+Replace `FULL_COMMIT_ID` below. Use an approved local mirror URL for air-gapped setup.
+
+```sh
+git submodule add https://github.com/Principe1218/agents-md-repo.git .agent-standards
+git -C .agent-standards checkout --detach FULL_COMMIT_ID
+```
+
+Copy these files once. Merge existing instructions by hand and preserve local requirements
+and license notices. Leave the shared files and MIT license inside the submodule.
+
+| Source under `.agent-standards/` | Project root |
+| --- | --- |
+| [templates/AGENTS.submodule.md](templates/AGENTS.submodule.md) | `AGENTS.md` |
+| [templates/REPOSITORY.md](templates/REPOSITORY.md) | `REPOSITORY.md` (customize for your project) |
+
+The root loader directs agents to the project's own guide and the shared routing table.
+Keep one copy of the table. For example, TypeScript work loads
+`.agent-standards/agent-rules/typescript.md`. Skip the submodule's maintenance guide,
+templates, scripts and tests during ordinary project work. Scope unrelated searches,
+formatters and test discovery to project files. Keep required security and integrity checks.
+
+Review the loader, guide, submodule URL and staged commit before committing.
+
+```sh
+git add .gitmodules .agent-standards AGENTS.md REPOSITORY.md
+git diff --cached --submodule=log
+git commit -m "chore(standards): pin shared agent instructions"
+```
+
+### Initialize and verify
+
+For a fresh clone with trusted submodule URLs, use `git clone --recurse-submodules PROJECT_URL`.
+For an existing checkout, review `.gitmodules` and run the following from the project root
+after cloning or pulling a changed pin. Preserve any local submodule work first.
+
+```sh
+git submodule update --init --checkout -- .agent-standards
+git submodule status -- .agent-standards
+```
+
+A leading space indicates a matching revision. A minus sign means uninitialized, a plus
+sign means a different commit and `U` indicates a conflict. Check that both loader links
+open locally and compare the shared routing table with `.agent-standards/agent-rules/`.
+Report missing instructions and pause dependent work until restored. For offline use,
+prepare the initialized checkout before disconnecting or supply the pinned objects locally.
+
+### Update the pin
+
+Start with clean project and submodule working trees. Fetch from the reviewed source,
+then select a new full commit ID explicitly.
+
+```sh
+git -C .agent-standards fetch origin
+git -C .agent-standards checkout --detach FULL_COMMIT_ID
+git diff --submodule=log -- .agent-standards
+```
+
+Review the changes, including any template differences. Merge relevant changes into the
+project loader and guide, preserving local edits. Repeat the file checks, stage the new
+pin with `git add .agent-standards` and stage any intentional project edits. Review the
+staged diff and commit. To roll back, select the previous reviewed commit and reconcile
+the project files. Avoid automatic branch tracking and the Python copy installer here.
+
 ## Optional Python automation
 
 For scripted installation, updates or validation, use Python 3.10+ with the standard
@@ -75,7 +151,7 @@ python3 scripts/rules.py install /path/to/project
 ```
 
 All three commands validate rule references and check the SHA-256 hashes of the installer,
-root instructions, template, license and modules against [SHA256SUMS](SHA256SUMS).
+root instructions, both templates, license and modules against [SHA256SUMS](SHA256SUMS).
 The manifest detects changes relative to the checkout. It cannot authenticate the checkout.
 
 Install refuses an existing AGENTS.md, agent-rules/ or state file. It preserves an existing

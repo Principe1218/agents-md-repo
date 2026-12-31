@@ -1,6 +1,11 @@
 # Agent instructions
 
-**Read the root [REPOSITORY.md](REPOSITORY.md) before every task.** Use it for project conventions,
+The project root contains the consuming project's AGENTS.md. The standards root contains this
+file and `agent-rules/`. They coincide for standalone installations. When a project loader
+delegates here, use its project guide instead of the relative link below. The standards
+repository's own guide applies only when maintaining that repository.
+
+**Read the project-root [REPOSITORY.md](REPOSITORY.md) before every task.** Use it for project conventions,
 architecture, commands and checks. Verify against current source. Read applicable directory instructions.
 If missing, create a concise REPOSITORY.md from verified project facts during authorized implementation.
 Keep it current when those facts change. For read-only tasks report gaps without editing.
@@ -29,9 +34,10 @@ Keep it current when those facts change. For read-only tasks report gaps without
 
 ## Mandatory rules by task
 
-Read each applicable file under `agent-rules/` before the corresponding work. These rules carry the same
-authority as this file. Combine matches and reassess when scope changes. Skip unrelated or unchanged context.
-Report missing files and pause only dependent work. Missing context never grants permission.
+Read each applicable file in `agent-rules/` relative to the standards root before the corresponding work.
+These rules carry the same authority as this file. Combine matches and reassess when scope changes.
+Skip unrelated or unchanged context. Report missing files and pause only dependent work.
+Missing context never grants permission.
 
 | Trigger | Files |
 |---|---|
