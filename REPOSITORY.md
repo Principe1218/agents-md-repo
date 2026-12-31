@@ -1,10 +1,13 @@
 # Maintaining this ruleset
 
-This repository distributes Markdown instructions, a project guide template and an offline Python utility.
+This repository distributes Markdown instructions, a project guide template and an optional offline Python utility.
 The root AGENTS.md routes tasks to agent-rules/. Keep the topic files and routing table in sync.
 Edit templates/REPOSITORY.md for downstream projects. This file is specific to the distribution.
 
-Use Python 3.10+ with the standard library. From the root run:
+For manual installation and updates, follow the [README](README.md). No runtime is required.
+
+For distribution validation and automated tests, use Python 3.10+ with the standard library.
+From the root run the following checks.
 
 1. `python3 scripts/rules.py manifest` after intentional package changes. Inspect the checksum diff.
 2. `python3 scripts/rules.py verify`
