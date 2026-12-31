@@ -27,7 +27,8 @@ def package():
     rules = sorted(folder.iterdir())
     if not rules or any(not re.fullmatch(r"[a-z][a-z0-9-]*\.md", p.name) for p in rules):
         raise ValueError("Expected lowercase Markdown rule files only")
-    names = ["AGENTS.md", "LICENSE", "templates/REPOSITORY.md", "scripts/rules.py"]
+    names = ["AGENTS.md", "LICENSE", "templates/REPOSITORY.md",
+             "templates/AGENTS.submodule.md", "scripts/rules.py"]
     names.extend("agent-rules/" + p.name for p in rules)
     files = {}
     for name in names:
