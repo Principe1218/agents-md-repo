@@ -1,20 +1,69 @@
 # Modular AGENTS.md
 
-Give coding agents a short starting point and the full engineering rules relevant to each task.
-The [root instructions](AGENTS.md) route work to [21 modules](agent-rules/).
-Each project owns its own [repository guide](templates/REPOSITORY.md).
+Give AI coding agents reusable engineering standards across languages and toolchains.
+The [root instructions](AGENTS.md) set priorities such as security first and simplicity by
+default. Your project guide supplies local facts. [21 rule modules](agent-rules/) keep
+detailed requirements available without putting every topic into every task's context.
 
-For example, a database migration calls for the database, testing and recovery rules.
-The agent reads additional modules when the work crosses boundaries. Loading depends on the
-agent following AGENTS.md. The Markdown files do not enforce permissions by themselves.
+The agent starts with AGENTS.md and REPOSITORY.md, matches the task to rows in the
+routing table and reads every matching module. For a documentation edit, it reads
+`documentation.md`. If the task expands to changing a CI workflow, it adds `git-cicd.md` and
+any other applicable rules. Unrelated modules stay out of context. This depends on the
+agent discovering the instructions, reading local files and following the table.
+Markdown alone cannot enforce permissions or guarantee selective loading.
 
-## Install
+## Manual installation (recommended)
 
-Use Python 3.10 or newer. No packages or network access are needed after obtaining the source.
-Start with a clean target project and a reviewed checkout of this repository at a trusted commit.
-Record its full commit ID with your change. Review the installer before running it.
+The framework is entirely Markdown. Once you have a local copy, installation and use
+require no runtime, package manager, installation state, network service or upstream access.
+You can use a file manager and text editor, including in an air-gapped environment.
 
-From the ruleset checkout, replace the example destination with an existing directory:
+1. Choose a trusted revision of [this repository](https://github.com/Principe1218/agents-md-repo).
+   Download and extract the ZIP for that commit, or clone the repository and check out
+   the full commit ID. Record that ID with your project change. For offline use, transfer
+   the reviewed copy through your approved channel.
+2. Review the instructions and start with a clean project or backup. If paths overlap,
+   compare and merge in a separate working copy. Preserve existing instructions, local
+   rules and license notices. Keep LF line endings.
+3. Copy these files relative to your project's root. Use the **template** for the project
+   guide. The distribution's root REPOSITORY.md is for maintainers.
+
+| Source | Required destination | Purpose |
+| --- | --- | --- |
+| [AGENTS.md](AGENTS.md) | `AGENTS.md` | Always-applicable instructions and routing table |
+| [agent-rules/](agent-rules/) | `agent-rules/` | Complete directory with all 21 modules |
+| [templates/REPOSITORY.md](templates/REPOSITORY.md) | `REPOSITORY.md` | Your project guide |
+| [LICENSE](LICENSE) | `agent-rules/LICENSE` | MIT copyright and permission notice |
+
+Replace the guide's prompts with verified project structure, commands, checks and constraints.
+If you already have a guide, merge relevant prompts into it and retain your project details.
+[Knowledge base integration](agent-rules/knowledge-base.md) is optional and off by default.
+If enabled, document the authorized source alias and scope in the guide. Keep private
+locations and credentials out of version control.
+
+### Verify without Python
+
+- Open the installed AGENTS.md and follow its REPOSITORY.md link to your project guide.
+- Compare the routing table with the local directory in both directions. Check that all
+  21 modules are present, readable and referenced. For example, the testing row should
+  lead to `agent-rules/testing.md`.
+- Compare the copied files and MIT notice with the reviewed source. Confirm that every
+  difference is intentional. Review and save the instructions and notice together.
+
+### Update manually
+
+Obtain a new trusted revision as above. Compare it with the previously recorded revision
+and your installed files. Merge changes to AGENTS.md, the modules and the MIT notice
+together. Check added, renamed and retired rules against the table before removing any
+old files. Review template changes separately and keep your customized REPOSITORY.md.
+Repeat the manual checks and record the new full commit ID.
+
+## Optional Python automation
+
+For scripted installation, updates or validation, use Python 3.10+ with the standard
+library. The script, SHA256SUMS and tests stay in the distribution. Review the script
+before running it. From the trusted checkout, substitute an existing, separate project
+directory for `/path/to/project`.
 
 ```sh
 python3 scripts/rules.py verify
@@ -22,31 +71,29 @@ python3 scripts/rules.py install /path/to/project --dry-run
 python3 scripts/rules.py install /path/to/project
 ```
 
-- Install refuses existing AGENTS.md, agent-rules/ or installation state. Review and merge existing
-  guidance manually in a separate working copy if needed.
-- Fill in REPOSITORY.md with real commands and constraints. Existing project guides are preserved.
-- Review and commit AGENTS.md, REPOSITORY.md, agent-rules/ (including its MIT license) and
-  .agent-rules.sha256 together. The last file records installed checksums for future updates.
-- External knowledge integration is optional and disabled by default. Configure an authorized
-  source privately as described in [knowledge base integration](agent-rules/knowledge-base.md).
+All three commands validate rule references and check the SHA-256 hashes of the installer,
+root instructions, template, license and modules against [SHA256SUMS](SHA256SUMS).
+The manifest detects changes relative to the checkout. It cannot authenticate the checkout.
 
-## Update
+Install refuses an existing AGENTS.md, agent-rules/ or state file. It preserves an existing
+REPOSITORY.md. In a fresh project it copies the same instructions and notice as manual
+installation. Customize the guide and commit the files together with `.agent-rules.sha256`,
+which records checksums for automated updates. Agents never need this file.
 
-Review the changes in a new trusted checkout, then run from that checkout:
+### Update an automated installation
+
+From a new reviewed, pinned checkout, preview the changes before applying them.
 
 ```sh
 python3 scripts/rules.py update /path/to/project --dry-run
 python3 scripts/rules.py update /path/to/project
 ```
 
-Update compares installed files with the saved checksums before writing. It stops on local drift,
-unexpected entries or retired rules. Review conflicts manually. Keep project overrides in REPOSITORY.md.
-Writes replace individual files. If interrupted, restore from your project's version control before retrying.
+Update requires the saved state. It checks AGENTS.md and the contents of agent-rules/
+for local modifications, unexpected entries and retired files. Resolve conflicts manually.
+Keep project-specific changes in REPOSITORY.md, which is outside the checksum state.
+Writes replace individual files. If interrupted, restore the affected files from your
+clean project snapshot before retrying.
 
-## Integrity and contributions
-
-Both operations check SHA256SUMS for the installer, root instructions, template, license and modules.
-A matching manifest detects changes relative to that checkout. It cannot authenticate an untrusted checkout.
-Use LF line endings. See [maintenance instructions](REPOSITORY.md) and [contributing](CONTRIBUTING.md).
-
-[MIT license](LICENSE)
+For automated tests and manifest maintenance, see the [maintenance guide](REPOSITORY.md)
+and [contributing instructions](CONTRIBUTING.md).
